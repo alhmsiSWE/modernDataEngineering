@@ -1,0 +1,79 @@
+{
+  "cache_condition": "no explicit Spark cache; repeated local reads; OS/JVM/metadata caches not controlled",
+  "checks": {
+    "equal_source_populations": true,
+    "positive_measured_samples": true,
+    "query_plans_saved": true,
+    "query_results_match_oracle": true
+  },
+  "dataset_manifest_sha256": "20a7e45bed2980b9394c10e8532da3b9f40f614366bb2df26a88610253e768e3",
+  "engine_executed": true,
+  "execution_order": [
+    [
+      "csv",
+      "delta_v0"
+    ],
+    [
+      "delta_v0",
+      "csv"
+    ],
+    [
+      "csv",
+      "delta_v0"
+    ],
+    [
+      "delta_v0",
+      "csv"
+    ]
+  ],
+  "expected_and_observed_aggregate": {
+    "fare_total": "1794.60",
+    "nonnull_fares": 72,
+    "rows": 72
+  },
+  "limitations": [
+    "Tiny synthetic fixture",
+    "Local CPU and storage only",
+    "No guaranteed ranking or speed-up",
+    "Not cloud pricing or distributed scalability evidence"
+  ],
+  "measurements": {
+    "csv": {
+      "max_s": 0.3532054409997727,
+      "median_s": 0.1802056490000723,
+      "min_s": 0.16849774500042258,
+      "samples_s": [
+        0.16849774500042258,
+        0.18592898299993976,
+        0.17448231500020484,
+        0.3532054409997727
+      ]
+    },
+    "delta_v0": {
+      "max_s": 2.9985613040003045,
+      "median_s": 1.975720802999831,
+      "min_s": 1.8417573350002385,
+      "samples_s": [
+        1.8967619719996947,
+        1.8417573350002385,
+        2.0546796339999673,
+        2.9985613040003045
+      ]
+    }
+  },
+  "payload_hashes": {
+    "csv": "7257378390b1239dd31bb94fb9f8277f0bba15044b797f639cd31a094dd966ba",
+    "delta_v0": "7257378390b1239dd31bb94fb9f8277f0bba15044b797f639cd31a094dd966ba"
+  },
+  "plans": {
+    "csv": "reports/plans/csv.txt",
+    "delta_v0": "reports/plans/delta_v0.txt"
+  },
+  "population_rows": 72,
+  "repetitions_per_variant": 4,
+  "scope": "DAY01_SPARK_LOCAL_BENCHMARK",
+  "snapshot_version": 0,
+  "spark_version": "3.5.8",
+  "timing_scope": "query construction, planning, Spark action and collect; excludes session startup and ingestion",
+  "warmups_per_variant": 1
+}

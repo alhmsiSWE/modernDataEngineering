@@ -23,3 +23,30 @@
 - **Privacy:** Bronze keeps raw data, including GPS locations. On real data this needs access control and a retention rule (the course data is synthetic).
 
 **When I would choose the simpler warehouse instead:** if the sources were already clean, delivered once, in one structured format, and the only consumer were fixed BI reports with no need to keep raw delivery history or serve AI features.
+
+---
+
+## Decision
+
+**Day 2 — Use ELT into a key-based, idempotent Silver table (`trip_id` + Delta MERGE).**
+
+- **Context:** Bronze holds every receipt as delivered (144 after Day 1, 150 after the late batch and its redelivery). The *Count* and *Trust* questions need one reliable row per business trip, with correct types, valid driver relationships and late arrivals included.
+- **Choice:** ELT — load raw first (Bronze), then transform inside the Lakehouse: staging for types/cities/timestamps → one candidate per `trip_id` with a fixed precedence order → Delta `MERGE` on `trip_id` that inserts only missing keys. The same rules are also expressed as dbt models and tests.
+- **Alternative considered:** ETL (clean before loading, keep only the cleaned rows), or simply appending every batch to Silver and running `dropDuplicates()` afterwards.
+
+## Reason and evidence
+
+- **Raw stays untouched:** staging read Bronze version 1 and did not change it, so the delivery history from Day 1 is still traceable.
+- **The key decides the result:** my PySpark check `countDistinct("trip_id")` returned **75** after the replay `late_replay_004`; Bronze grew to 150 but Silver did not.
+- **Late data is not lost:** the 3 late June 1 trips were added (72 → 75, +81.00 SAR → 1,875.60). The dbt lookback uses arrival time (`_ingested_at`), not trip date.
+- **Deterministic choice:** a fixed ordering plus `row_number() = 1` picks the same receipt every run; all five scenarios matched the independent reference.
+- **Two implementations agree:** dbt returned the same phases (72, 72, 75, 75) with status `PASSED_DBT_NATIVE`.
+
+## Consequences
+
+- **Complexity:** more steps (staging, candidates, MERGE) and more checks than a plain append.
+- **Strictness:** the pipeline stops on an unknown driver, an invalid value or a same-revision conflict instead of silently dropping rows — safer, but someone must investigate failures.
+- **Limit of Day 2:** MERGE only inserts missing keys; it does not update an existing trip. Approved corrections need an explicit revision rule (Day 3).
+- **Lookback window:** a change arriving outside the 3-day ingestion window can be missed; an explicit all-history reprocessing path is needed for old corrections.
+
+**When I would choose a simpler approach instead:** if every source delivered exactly once, with no late or corrected records and clean types, a plain append (or full rebuild) of Silver would be enough.
