@@ -1,0 +1,53 @@
+{
+  "scope": "DEPENDENCY_PREFLIGHT_ONLY",
+  "python": "3.12.13",
+  "java": "openjdk version \"17.0.19\" 2026-04-21",
+  "java_major": 17,
+  "packages": {
+    "pyspark": {
+      "required": "3.5.8",
+      "observed": "3.5.8"
+    },
+    "delta-spark": {
+      "required": "3.3.3",
+      "observed": "3.3.3"
+    },
+    "py4j": {
+      "required": "0.10.9.9",
+      "observed": "0.10.9.9"
+    },
+    "dbt-core": {
+      "required": "1.9.8",
+      "observed": "1.9.8"
+    },
+    "dbt-spark": {
+      "required": "1.9.1",
+      "observed": "1.9.1"
+    },
+    "great-expectations": {
+      "required": "1.7.0",
+      "observed": "1.7.0"
+    },
+    "pandas": {
+      "required": "2.2.3",
+      "observed": "2.2.3"
+    },
+    "kafka-python": {
+      "required": "2.2.15",
+      "observed": "2.2.15"
+    }
+  },
+  "status": "DEPENDENCIES_PRESENT_ENGINE_NOT_TESTED",
+  "issues": [],
+  "engine_executed": false,
+  "java_home": "/usr/lib/jvm/java-17-openjdk-amd64",
+  "colab_runtime_candidate": "2026.07",
+  "meaning": "Dependencies checked only. Run the labs to produce execution evidence.",
+  "readiness": {
+    "python_supported": true,
+    "java_17_selected": true,
+    "all_direct_package_pins_match": true,
+    "fixed_dataset_available": true,
+    "next_step": "Execute today's notebook cells. Package readiness does not prove any lab has run."
+  }
+}
