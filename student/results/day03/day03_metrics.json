@@ -1,0 +1,10 @@
+{
+  "dataset": "MASAR_SMALL_V1",
+  "day": 3,
+  "metrics": {
+    "corrected_fare_sar": "23.00",
+    "silver_trips": 75,
+    "total_fare_sar": "1880.60"
+  },
+  "schema_version": "1.0"
+}

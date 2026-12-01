@@ -1,0 +1,11 @@
+{
+  "dataset": "MASAR_SMALL_V1",
+  "day": 1,
+  "metrics": {
+    "bronze_trip_receipts": 144,
+    "drivers": 6,
+    "gps_events": 216,
+    "unique_trips": 72
+  },
+  "schema_version": "1.0"
+}

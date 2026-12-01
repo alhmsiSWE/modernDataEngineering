@@ -50,3 +50,30 @@
 - **Lookback window:** a change arriving outside the 3-day ingestion window can be missed; an explicit all-history reprocessing path is needed for old corrections.
 
 **When I would choose a simpler approach instead:** if every source delivered exactly once, with no late or corrected records and clean types, a plain append (or full rebuild) of Silver would be enough.
+
+---
+
+## Decision
+
+**Day 3 — Apply corrections with a revision-aware Delta MERGE; test risky changes only on isolated copies.**
+
+- **Context:** the provider sent an approved correction for `SYN_T0001` (SAR 18.00 → 23.00, source revision 2). The *Trust* question needs the approved value applied exactly once, safe against replays, older revisions and conflicting payloads, with a way to read and recover earlier states.
+- **Choice:** `MERGE ... WHEN MATCHED AND s.source_revision > t.source_revision THEN UPDATE`, preceded by checks for unique keys, valid revisions and same-revision conflicts. Delta CHECK constraints for business rules (non-negative fare, trip id present). Schema changes approved per write (`mergeSchema=true` on one append), never globally. Maintenance (OPTIMIZE, DELETE/RESTORE, VACUUM) only on copies; VACUUM as a dry run.
+- **Alternative considered:** add the fare difference on each correction message, or overwrite the row with the latest message received.
+
+## Reason and evidence
+
+- **Exactly once:** after the correction, the replay and the stale SAR 18.00 delivery, the business digest stayed the same (`1321d375…`); 75 trips, total SAR 1,880.60 (+5.00 once). Adding differences would give SAR 28.00 after a replay.
+- **Conflicts stop early:** the SAR 24.00 probe at the same revision was rejected before MERGE and the table did not change.
+- **History is readable:** `versionAsOf 1` returned the original SAR 18.00 rows while current Silver kept SAR 23.00.
+- **Atomic writes:** a mixed batch with the negative-fare case `SYN_BAD002` was rejected as a whole on the constrained copy.
+- **Safe recovery:** on a copy, 75 → 74 (DELETE) → 75 (RESTORE) with the original digest; RESTORE created version 2, not a rollback of the number. VACUUM dry run deleted 0 files.
+
+## Consequences
+
+- **Complexity:** every correction feed must carry a trustworthy `source_revision`; Delta cannot know which business revision is authoritative.
+- **Manual review:** same-revision conflicts stop the write and need a person to decide.
+- **Storage:** keeping history (7-day VACUUM retention) costs storage but keeps time travel and RESTORE possible.
+- **Scope:** one writer and local state; this does not cover concurrent writers or crashes mid-commit.
+
+**When I would choose a simpler approach instead:** if sources never sent corrections (append-only facts), a plain append with deduplication would be enough and no revision logic would be needed.
