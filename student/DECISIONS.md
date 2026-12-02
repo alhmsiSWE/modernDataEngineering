@@ -77,3 +77,29 @@
 - **Scope:** one writer and local state; this does not cover concurrent writers or crashes mid-commit.
 
 **When I would choose a simpler approach instead:** if sources never sent corrections (append-only facts), a plain append with deduplication would be enough and no revision logic would be needed.
+
+---
+
+## Decision
+
+**Day 4 — Count events by `event_id`, keep every Kafka receipt, and approve trips only through a strict whole-candidate quality gate.**
+
+- **Context:** GPS events now arrive through Kafka, where redeliveries and late events are normal, and a new trip batch can contain invalid rows. The *Count* question needs events counted once; the *Trust* question needs invalid trips kept out of Day 5; the *Trace* question needs every message and rejected row to stay explainable.
+- **Choice:** Structured Streaming with one checkpoint per query (`availableNow` runs); raw table keyed by `topic + partition + offset`, business events counted by `event_id`. For trips: GX + row policy `MASAR_QUALITY_V1`; a failed candidate is rejected as a whole, bad rows go to a Delta quarantine with root reasons, and the clean subset is revalidated as a new candidate before approval.
+- **Alternative considered:** drop duplicate messages at ingestion, and approve the valid rows of a failed batch directly (or filter bad rows silently).
+
+## Reason and evidence
+
+- **Checkpoint:** a restart with the same checkpoint read nothing new (216 → 216).
+- **Receipts vs events:** after the replay 218 messages but 216 events; after the late event 219 messages and 217 events (`Distinct business-event keys: 217`). Keeping receipts preserves the audit trail; counting by `event_id` keeps the numbers right.
+- **Late event kept:** `SYN_E_LATE001` has an old event time but a new id, so it is a real event.
+- **Strict gate:** the 82-row candidate failed; 7 rows were quarantined with 7 different reasons; the rechecked 75 rows passed and equal trusted Silver exactly (SAR 1,880.60).
+
+## Consequences
+
+- **Latency:** approval waits for a second validation of the clean candidate.
+- **Storage:** raw receipts and quarantine are kept, which costs storage but makes every decision explainable.
+- **Operations:** a non-zero rejected-row rate needs someone (the steward) to investigate the reasons; a rule change needs approval.
+- **Scope:** one local broker and bounded GX validation; no multi-node exactly-once guarantee or live alerting.
+
+**When I would choose a simpler approach instead:** for a single, trusted, batch-only source with no redeliveries, a plain batch load with the same quality checks (no streaming or checkpoint) would be enough.

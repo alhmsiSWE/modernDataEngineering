@@ -1,0 +1,15 @@
+{
+  "phase": "rechecked",
+  "run_results": {
+    "ValidationResultIdentifier::masar_silver_quality_v1/__none__/20261202T161045.649682Z/masar_silver-silver_trips_snapshot": {
+      "statistics": {
+        "evaluated_expectations": 25,
+        "success_percent": 100.0,
+        "successful_expectations": 25,
+        "unsuccessful_expectations": 0
+      },
+      "success": true
+    }
+  },
+  "success": true
+}
