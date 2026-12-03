@@ -1,5 +1,5 @@
 # Masar Mini-Lakehouse: Modern Data Engineering for AI Systems
-
+Student: Fahad Abdullah Alanazi 
 A five-day data engineering project that takes raw transport data from **raw files to trusted, AI-ready data products**. It is built on a Lakehouse with **Apache Spark, Delta Lake, dbt, Apache Kafka and Great Expectations**, and runs in Google Colab.
 
 > Developed as part of **Modern Data Engineering for AI Systems (SDA-DSC-214)**, using course materials by **Meaad Al-Marri**.
