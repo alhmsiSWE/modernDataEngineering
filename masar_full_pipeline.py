@@ -134,11 +134,18 @@ def run(root: Path) -> dict:
         return SPARK.read.format("delta").load(str(work / relative))
 
     @contextmanager
-    def spark_session(kafka: bool = False):
+    def spark_session():
         """Each lab opens its own Spark session and always closes it,
-        exactly like the notebook cells (start_spark ... finally spark.stop())."""
+        exactly like the notebook cells (start_spark ... finally spark.stop()).
+
+        Why kafka=True for every lab: spark.stop() ends the session but NOT the
+        Java process behind it, and Spark reads its package list (spark.jars.packages)
+        only once, when that Java process first starts. In the notebooks Day 4 began
+        in a fresh kernel, so asking for Kafka on Day 4 was enough. Here all five
+        days share one process, so the Kafka connector must be requested at the very
+        first start (the course's own integration runner does the same)."""
         global SPARK
-        SPARK = start_spark(work, kafka=kafka)
+        SPARK = start_spark(work, kafka=True)
         try:
             yield SPARK
         finally:
@@ -237,6 +244,9 @@ def run(root: Path) -> dict:
     # ===================================================================
     banner("Day 3 / Lab 04a - Correction with MERGE, history and time travel")
     from masar.delta_lab import run_transactions_lab, run_maintenance_lab
+    print("  Note: Spark will log a 'CHECK constraint fare_nonnegative ... -5.00' error here.\n"
+          "  That is the intended rejected-write test (a negative fare must be refused),\n"
+          "  not a pipeline failure.", flush=True)
 
     with spark_session():
         transactions = run_transactions_lab(SPARK, source, work)
@@ -268,7 +278,7 @@ def run(root: Path) -> dict:
 
     show("kafka", start_kafka(root))
     try:
-        with spark_session(kafka=True):
+        with spark_session():
             stream = run_stream_lab(SPARK, source, work)
             validate_stage_result("lab05_streaming", stream)
             show("transport rows per phase", [p["transport_rows"] for p in stream["phases"]])
