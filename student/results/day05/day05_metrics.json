@@ -1,0 +1,21 @@
+{
+  "dataset": "MASAR_SMALL_V1",
+  "day": 5,
+  "metrics": {
+    "gps_events": 217,
+    "table_counts": {
+      "ai.zone_hourly_features": 3,
+      "ai.zone_hourly_labels": 3,
+      "bi.dim_date": 3,
+      "bi.dim_driver": 6,
+      "bi.dim_zone": 3,
+      "bi.fact_trips": 75,
+      "gold.driver_daily": 18,
+      "gold.zone_hourly_demand": 75
+    },
+    "total_fare_sar": "1880.60",
+    "trip_count": 75,
+    "unobserved_labels": 3
+  },
+  "schema_version": "1.0"
+}

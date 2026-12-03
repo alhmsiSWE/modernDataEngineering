@@ -1,0 +1,13 @@
+{
+  "committed_release_exists": false,
+  "complete_lab_success": false,
+  "engine_started": true,
+  "error_type": "InjectedFailure",
+  "message": "Deliberate failure after table 1",
+  "previous_pointer_preserved": true,
+  "run_id": "252a9ac000f042209b3da2181c1f300f",
+  "scope": "DAY05_GOLD_FAILURE",
+  "tables_written": [
+    "gold.zone_hourly_demand"
+  ]
+}

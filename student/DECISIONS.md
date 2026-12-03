@@ -103,3 +103,35 @@
 - **Scope:** one local broker and bounded GX validation; no multi-node exactly-once guarantee or live alerting.
 
 **When I would choose a simpler approach instead:** for a single, trusted, batch-only source with no redeliveries, a plain batch load with the same quality checks (no streaming or checkpoint) would be enough.
+
+---
+
+## Decision
+
+**Day 5 — Publish Gold as a versioned release of eight products with stated grains, and move the reader pointer only after every product validates.**
+
+- **Context:** BI and AI consumers need trusted products, not raw tables. A report reader must never see a half-built release, and an AI model must never receive information from the future. The *Count* question becomes "trips and fares per city", the *Trust* question becomes "is this the complete, validated release?", and the *Trace* question becomes "which input versions built this product?".
+- **Choice:**
+  - **Release protocol:** pin the approved Day 4 input versions, build and validate all eight Delta products, write `release.json`, and only then move `reports/day05_gold_latest.json`.
+  - **BI:** a fact table at one row per trip, plus dimensions with unique keys. GPS events are counted per trip **before** the join.
+  - **AI:** features use only data available at the decision cutoff, and future labels stay `NULL / UNOBSERVED`.
+- **Alternative considered:**
+  - Overwrite the Gold tables in place, and let readers pick the newest folder.
+  - Join raw GPS events directly to trips.
+  - Fill unknown future labels with 0.
+
+## Reason and evidence
+
+- **Failure stays safe:** the injected failure was observed, and the previous release stayed selected (`previous_release_preserved = true`). The rebuild has a new identity but equal content hashes (`content_equal = true`).
+- **BI reconciles per group:** Dammam 25 / SAR 670.40, Jeddah 25 / SAR 625.20, Riyadh 25 / SAR 585.00, giving **75 trips, SAR 1,880.60**, the same as the approved Day 4 snapshot. `events_aggregated_before_join = true`, so fares are not multiplied by events.
+- **Decision time respected:** each feature row has `as_of_utc` 03:05Z, source data available by 03:00Z, `completed_trips_24h = 8` per city, and prediction hour 04:00Z. Each label is `target_trip_count = None` with `label_status = UNOBSERVED` (`labels_not_fabricated = true`).
+- **Different grains by design:** 75 fact rows and 3 feature rows. No trips were lost.
+
+## Consequences
+
+- **Storage:** every release and every failed candidate stays on disk for audit, which costs storage.
+- **Not one transaction:** each Delta table commits separately. Safety comes from the pointer rule, not from a multi-table transaction.
+- **Consumers must read the contract:** a CSV writes NULL as an empty field, and that must not be read as zero.
+- **No model accuracy claim:** with no observed labels, a model can be designed but not evaluated yet.
+
+**When I would choose a simpler approach instead:** for one table with one consumer, a single Delta write with constraints would be enough, because Delta already commits one table atomically and no pointer or manifest would be needed.
