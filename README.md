@@ -80,6 +80,7 @@ Products have different row counts **by design**, because each one has a differe
 .
 ├── README.md                     ← you are here
 ├── masar_full_pipeline.py        ← the whole project (Labs 01–08 + dbt) in one Python file
+├── evidence/full_pipeline/       ← summary + log of a verified one-process run (22/22 match)
 ├── day01/STUDENT.ipynb           ← executed notebook: Bronze, scan, cost
 ├── day02/STUDENT.ipynb           ← executed notebook: staging, Silver, dbt
 │   └── dbt/                      ← dbt project: models, sources, tests, profile
@@ -123,7 +124,11 @@ In a **new** Colab notebook (CPU, runtime 2026.07):
 !python modernDataEngineering/masar_full_pipeline.py 2>&1 | tee full_run.log
 ```
 
-It prints each stage and a final `expected vs observed` table, and saves `full_pipeline_summary.json`. It exits with code `1` if any value differs. A full run takes about 15–25 minutes on a Colab CPU.
+It prints each stage and a final `expected vs observed` table, and saves `full_pipeline_summary.json`. It exits with code `1` if any value differs.
+
+**Verified run (2026-12-03, fresh Colab CPU runtime):** all **22 / 22** metrics across Days 1–5 matched the course reference (`ALL FIVE DAYS MATCH THE REFERENCE`), in **16.8 minutes**. Evidence: [evidence/full_pipeline/full_pipeline_summary.json](evidence/full_pipeline/full_pipeline_summary.json) and the full console log [evidence/full_pipeline/full_run.log](evidence/full_pipeline/full_run.log).
+
+> The log contains a long `CHECK constraint fare_nonnegative ... -5.00` error during Day 3. That is the intended rejected-write test (Delta must refuse a negative fare), not a failure.
 
 ## Key engineering decisions
 

@@ -1,0 +1,433 @@
+
+========================================================================
+[  0.0 min] Step 0 - Prepare the course code and the runtime
+========================================================================
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 317.8/317.8 MB 2.2 MB/s eta 0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 6.7 MB/s eta 0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 114.4/114.4 kB 8.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 309.8/309.8 kB 13.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 31.4 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 79.0 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 947.0/947.0 kB 37.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.1/46.1 kB 3.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.1/95.1 kB 5.7 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.6/813.6 kB 35.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.9/144.9 kB 8.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 167.0/167.0 kB 8.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.1/86.1 kB 5.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 442.7/442.7 kB 19.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 142.0/142.0 kB 8.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.0/51.0 kB 2.4 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.2/92.2 kB 5.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.1/118.1 kB 9.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.1/44.1 kB 2.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 303.0/303.0 kB 20.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.8/80.8 kB 5.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.7/41.7 kB 2.7 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.5/42.5 kB 3.0 MB/s eta 0:00:00
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+google-colab 1.0.0 requires pandas==2.2.2, but you have pandas 2.2.3 which is incompatible.
+dataproc-spark-connect 1.1.0 requires pyspark[connect]~=4.0.0, but you have pyspark 3.5.8 which is incompatible.
+  python: "3.12.13"
+  java_home: "/usr/lib/jvm/java-17-openjdk-amd64"
+  packages: {"pyspark": "3.5.8", "delta-spark": "3.3.3", "py4j": "0.10.9.9", "dbt-core": "1.9.8", "dbt-spark": "1.9.1", "great-expectations": "1.7.0", "pandas": "2.2.3", "kafka-python": "2.2.15"}
+  workspace: "outputs/fullrun_nangsv4g"
+
+========================================================================
+[  2.4 min] Day 1 / Lab 01 - Land the raw feeds in Bronze (Delta, append-only)
+========================================================================
+  source rows: {"trips": 72, "drivers": 6, "gps_events": 216}
+  business key: "trip_id"
+  distinct trip_id in source: 72
+https://repo.maven.apache.org/maven2 added as a remote repository with the name: repo-1
+:: loading settings :: url = jar:file:/usr/local/lib/python3.12/dist-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-21111153-8562-4d20-b79b-d2c5e6f364ac;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.3.3 in central
+	found io.delta#delta-storage;3.3.3 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.8 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.8 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.5 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+downloading https://repo1.maven.org/maven2/io/delta/delta-spark_2.12/3.3.3/delta-spark_2.12-3.3.3.jar ...
+	[SUCCESSFUL ] io.delta#delta-spark_2.12;3.3.3!delta-spark_2.12.jar (715ms)
+downloading https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.8/spark-sql-kafka-0-10_2.12-3.5.8.jar ...
+	[SUCCESSFUL ] org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.8!spark-sql-kafka-0-10_2.12.jar (90ms)
+downloading https://repo1.maven.org/maven2/io/delta/delta-storage/3.3.3/delta-storage-3.3.3.jar ...
+	[SUCCESSFUL ] io.delta#delta-storage;3.3.3!delta-storage.jar (76ms)
+downloading https://repo1.maven.org/maven2/org/antlr/antlr4-runtime/4.9.3/antlr4-runtime-4.9.3.jar ...
+	[SUCCESSFUL ] org.antlr#antlr4-runtime;4.9.3!antlr4-runtime.jar (95ms)
+downloading https://repo1.maven.org/maven2/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.8/spark-token-provider-kafka-0-10_2.12-3.5.8.jar ...
+	[SUCCESSFUL ] org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.8!spark-token-provider-kafka-0-10_2.12.jar (47ms)
+downloading https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar ...
+	[SUCCESSFUL ] org.apache.kafka#kafka-clients;3.4.1!kafka-clients.jar (521ms)
+downloading https://repo1.maven.org/maven2/com/google/code/findbugs/jsr305/3.0.0/jsr305-3.0.0.jar ...
+	[SUCCESSFUL ] com.google.code.findbugs#jsr305;3.0.0!jsr305.jar (50ms)
+downloading https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar ...
+	[SUCCESSFUL ] org.apache.commons#commons-pool2;2.11.1!commons-pool2.jar (53ms)
+downloading https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-client-runtime/3.3.4/hadoop-client-runtime-3.3.4.jar ...
+	[SUCCESSFUL ] org.apache.hadoop#hadoop-client-runtime;3.3.4!hadoop-client-runtime.jar (957ms)
+downloading https://repo1.maven.org/maven2/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar ...
+	[SUCCESSFUL ] org.lz4#lz4-java;1.8.0!lz4-java.jar (50ms)
+downloading https://repo1.maven.org/maven2/org/xerial/snappy/snappy-java/1.1.10.5/snappy-java-1.1.10.5.jar ...
+	[SUCCESSFUL ] org.xerial.snappy#snappy-java;1.1.10.5!snappy-java.jar(bundle) (62ms)
+downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.7/slf4j-api-2.0.7.jar ...
+	[SUCCESSFUL ] org.slf4j#slf4j-api;2.0.7!slf4j-api.jar (38ms)
+downloading https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-client-api/3.3.4/hadoop-client-api-3.3.4.jar ...
+	[SUCCESSFUL ] org.apache.hadoop#hadoop-client-api;3.3.4!hadoop-client-api.jar (274ms)
+downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar ...
+	[SUCCESSFUL ] commons-logging#commons-logging;1.1.3!commons-logging.jar (37ms)
+:: resolution report :: resolve 5473ms :: artifacts dl 3097ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.3.3 from central in [default]
+	io.delta#delta-storage;3.3.3 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.8 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.8 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   14  |   14  |   0   ||   14  |   14  |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-21111153-8562-4d20-b79b-d2c5e6f364ac
+	confs: [default]
+	14 artifacts copied, 0 already retrieved (64319kB/233ms)
+26/12/03 16:13:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+  ingest: {"feed": "trips", "batch_id": "base_001", "appended_rows": 72, "total_rows": 72, "version": 0}
+  ingest: {"feed": "drivers", "batch_id": "base_001", "appended_rows": 6, "total_rows": 6, "version": 0}
+  ingest: {"feed": "gps_events", "batch_id": "base_001", "appended_rows": 216, "total_rows": 216, "version": 0}
+  ingest: {"feed": "trips", "batch_id": "replay_002", "appended_rows": 72, "total_rows": 144, "version": 1}
+  Day 1 metrics: {"bronze_trip_receipts": 144, "unique_trips": 72, "drivers": 6, "gps_events": 216}
+
+========================================================================
+[  3.7 min] Day 1 / Lab 02 - Cost model and scan benchmark
+========================================================================
+  cost model (base): {"unit": "TU (hypothetical teaching units; not currency)", "always_on_hours": "720", "scheduled_hours": "67.50", "always_on_compute": "1440.00", "scheduled_compute": "135.0000", "storage_each": "20.00", "always_on_total": "1460.00", "scheduled_total": "185.0000", "difference": "1275.0000", "reduction_fraction": "0.8732876712328767123287671233", "break_even_work_hours_per_day": "23.25"}
+  scan aggregate: {"rows": 72, "nonnull_fares": 72, "fare_total": "1794.60"}
+
+========================================================================
+[  4.0 min] Day 2 / Lab 03a - Stage and validate typed tables
+========================================================================
+  staging row counts: {"stg_trips": 144, "stg_drivers": 6, "stg_gps": 216}
+
+========================================================================
+[  4.5 min] Day 2 / Lab 03b - Incremental Silver MERGE (late data, replay)
+========================================================================
+
+========================================================================
+[  6.1 min] Day 2 / dbt - source(), ref(), tests, freshness, incremental model
+========================================================================
+  base: {"rows": 72, "fare_sar": "1794.60"}
+  rerun: {"rows": 72, "fare_sar": "1794.60"}
+  late: {"rows": 75, "fare_sar": "1875.60"}
+  late_replay: {"rows": 75, "fare_sar": "1875.60"}
+  Day 2 metrics: {"bronze_trip_receipts": 150, "silver_trips": 75, "total_fare_sar": "1875.60", "dbt_phase_rows": [72, 72, 75, 75]}
+
+========================================================================
+[  9.4 min] Day 3 / Lab 04a - Correction with MERGE, history and time travel
+========================================================================
+  Note: Spark will log a 'CHECK constraint fare_nonnegative ... -5.00' error here.
+  That is the intended rejected-write test (a negative fare must be refused),
+  not a pipeline failure.
+26/12/03 16:20:58 ERROR Utils: Aborting task
+org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint fare_nonnegative ((fare_sar IS NOT NULL) AND (fare_sar >= 0)) violated by row with values:
+ - fare_sar : -5.00
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.CheckDeltaInvariant_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/03 16:20:58 ERROR DeltaFileFormatWriter: Job job_202612031620576838183738631193434_0398 aborted.
+26/12/03 16:20:58 ERROR Executor: Exception in task 1.0 in stage 398.0 (TID 359)
+org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/content/masar-fullrun/outputs/fullrun_nangsv4g/sandbox/day03/constraints_a7d7a8c53d3b4cdb90e1af9f224026f2.
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint fare_nonnegative ((fare_sar IS NOT NULL) AND (fare_sar >= 0)) violated by row with values:
+ - fare_sar : -5.00
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.CheckDeltaInvariant_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
+	... 12 more
+26/12/03 16:20:58 ERROR TaskSetManager: Task 1 in stage 398.0 failed 1 times; aborting job
+26/12/03 16:20:58 ERROR DeltaFileFormatWriter: Aborting job ddf48e97-683d-49f8-ad06-b6ab9a2c87db
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 1 in stage 398.0 failed 1 times, most recent failure: Lost task 1.0 in stage 398.0 (TID 359) (localhost executor driver): org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/content/masar-fullrun/outputs/fullrun_nangsv4g/sandbox/day03/constraints_a7d7a8c53d3b4cdb90e1af9f224026f2.
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint fare_nonnegative ((fare_sar IS NOT NULL) AND (fare_sar >= 0)) violated by row with values:
+ - fare_sar : -5.00
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.CheckDeltaInvariant_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
+	... 12 more
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2834)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2833)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2833)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1253)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1253)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1253)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3102)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3036)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3025)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:995)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:468)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:426)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:384)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:259)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:255)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:248)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:245)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeFiles(WriteIntoDelta.scala:377)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeAndReturnCommitData(WriteIntoDelta.scala:340)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1(WriteIntoDelta.scala:108)
+	at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:241)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.run(WriteIntoDelta.scala:103)
+	at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:206)
+	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
+	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
+	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
+	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869)
+	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
+	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:307)
+	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243)
+	at jdk.internal.reflect.GeneratedMethodAccessor314.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/content/masar-fullrun/outputs/fullrun_nangsv4g/sandbox/day03/constraints_a7d7a8c53d3b4cdb90e1af9f224026f2.
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint fare_nonnegative ((fare_sar IS NOT NULL) AND (fare_sar >= 0)) violated by row with values:
+ - fare_sar : -5.00
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.CheckDeltaInvariant_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
+	... 12 more
+
+========================================================================
+[ 10.1 min] Day 3 / Lab 04b - Maintenance: RESTORE, VACUUM dry run, OPTIMIZE
+========================================================================
+  recovery: {"before": {"rows": 75, "business_digest": "1321d375742d806a1f0fef82be9e2862af04f5d18f3a976792a6b1d9aa1b4383", "version": 0, "schema": [["trip_id", "string"], ["driver_id", "string"], ["city", "string"], ["start_utc", "timestamp"], ["end_utc", "timestamp"], ["trip_date_local", "date"], ["fare_sar", "decimal(12,2)"], ["distance_km", "decimal(12,2)"], ["duration_seconds", "bigint"], ["vehicle_type", "string"], ["driver_rating", "decimal(3,1)"], ["source_revision", "int"], ["_source_file", "string"], ["_source_sha256", "string"], ["_payload_hash", "string"]]}, "after_delete": {"rows": 74, "business_digest": "69ba5ff6a74a120af5b9144d927c1916735fdaf2eaaba2168accc9b1182a2def", "version": 1, "schema": [["trip_id", "string"], ["driver_id", "string"], ["city", "string"], ["start_utc", "timestamp"], ["end_utc", "timestamp"], ["trip_date_local", "date"], ["fare_sar", "decimal(12,2)"], ["distance_km", "decimal(12,2)"], ["duration_seconds", "bigint"], ["vehicle_type", "string"], ["driver_rating", "decimal(3,1)"], ["source_revision", "int"], ["_source_file", "string"], ["_source_sha256", "string"], ["_payload_hash", "string"]]}, "after_restore": {"rows": 75, "business_digest": "1321d375742d806a1f0fef82be9e2862af04f5d18f3a976792a6b1d9aa1b4383", "version": 2, "schema": [["trip_id", "string"], ["driver_id", "string"], ["city", "string"], ["start_utc", "timestamp"], ["end_utc", "timestamp"], ["trip_date_local", "date"], ["fare_sar", "decimal(12,2)"], ["distance_km", "decimal(12,2)"], ["duration_seconds", "bigint"], ["vehicle_type", "string"], ["driver_rating", "decimal(3,1)"], ["source_revision", "int"], ["_source_file", "string"], ["_source_sha256", "string"], ["_payload_hash", "string"]]}, "history": [{"version": 2, "timestamp": "2026-12-03 16:21:31.123000", "userId": null, "userName": null, "operation": "RESTORE", "operationParameters": {"version": "0", "timestamp": null}, "job": null, "notebook": null, "clusterId": null, "readVersion": 1, "isolationLevel": "Serializable", "isBlindAppend": false, "operationMetrics": {"removedFilesSize": "12540", "tableSizeAfterRestore": "12733", "numRemovedFiles": "1", "restoredFilesSize": "12733", "numOfFilesAfterRestore": "1", "numRestoredFiles": "1"}, "userMetadata": null, "engineInfo": "Apache-Spark/3.5.8 Delta-Lake/3.3.3"}, {"version": 1, "timestamp": "2026-12-03 16:21:22.856000", "userId": null, "userName": null, "operation": "DELETE", "operationParameters": {"predicate": "[\"(trip_id#119240 = SYN_T0001)\"]"}, "job": null, "notebook": null, "clusterId": null, "readVersion": 0, "isolationLevel": "Serializable", "isBlindAppend": false, "operationMetrics": {"numDeletionVectorsUpdated": "0", "numAddedFiles": "1", "executionTimeMs": "1103", "numDeletionVectorsRemoved": "0", "numRemovedFiles": "1", "rewriteTimeMs": "564", "numRemovedBytes": "12733", "scanTimeMs": "537", "numCopiedRows": "74", "numDeletionVectorsAdded": "0", "numAddedChangeFiles": "0", "numDeletedRows": "1", "numAddedBytes": "12540"}, "userMetadata": null, "engineInfo": "Apache-Spark/3.5.8 Delta-Lake/3.3.3"}, {"version": 0, "timestamp": "2026-12-03 16:21:19.171000", "userId": null, "userName": null, "operation": "WRITE", "operationParameters": {"mode": "ErrorIfExists", "partitionBy": "[]"}, "job": null, "notebook": null, "clusterId": null, "readVersion": null, "isolationLevel": "Serializable", "isBlindAppend": true, "operationMetrics": {"numOutputRows": "75", "numOutputBytes": "12733", "numFiles": "1"}, "userMetadata": null, "engineInfo": "Apache-Spark/3.5.8 Delta-Lake/3.3.3"}]}
+  Day 3 metrics: {"silver_trips": 75, "total_fare_sar": "1880.60", "corrected_fare_sar": "23.00"}
+
+========================================================================
+[ 13.3 min] Day 4 / Lab 05 - Kafka -> Structured Streaming -> Delta (dedup by event_id)
+========================================================================
+  kafka: {"pid": 10508, "config": "/content/masar-fullrun/outputs/_kafka_runtime/server.properties", "log": "/content/masar-fullrun/outputs/_kafka_runtime/broker.log", "bootstrap_servers": "127.0.0.1:9092", "broker_version_target": "4.0.2", "owned": true, "status": "STARTED_HEALTHY_LOCAL_BROKER"}
+  transport rows per phase: [216, 216, 218, 219]
+  unique event ids per phase: [216, 216, 216, 217]
+
+========================================================================
+[ 14.1 min] Day 4 / Lab 06 - Great Expectations gate, quarantine, revalidation
+========================================================================
+/usr/local/lib/python3.12/dist-packages/great_expectations/data_context/store/_store_backend.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parsed_store_backend_id = store_backend_id_file_parser.parseString(
+Calculating Metrics:   0%|          | 0/128 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/128 [00:00<?, ?it/s]Calculating Metrics:   3%|▎         | 4/128 [00:00<00:00, 5138.50it/s]Calculating Metrics:   3%|▎         | 4/128 [00:00<00:00, 3052.62it/s]Calculating Metrics:   5%|▍         | 6/128 [00:00<00:00, 4112.73it/s]Calculating Metrics:   5%|▍         | 6/128 [00:00<00:00, 3125.02it/s]Calculating Metrics:  25%|██▌       | 32/128 [00:00<00:00, 1978.33it/s]Calculating Metrics:  25%|██▌       | 32/128 [00:00<00:00, 1910.79it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2431.48it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2415.75it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2411.22it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2404.52it/s]
+/usr/local/lib/python3.12/dist-packages/great_expectations/data_context/store/_store_backend.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parsed_store_backend_id = store_backend_id_file_parser.parseString(
+Calculating Metrics:   0%|          | 0/128 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/128 [00:00<?, ?it/s]Calculating Metrics:   3%|▎         | 4/128 [00:00<00:00, 5244.52it/s]Calculating Metrics:   3%|▎         | 4/128 [00:00<00:00, 2474.15it/s]Calculating Metrics:   5%|▍         | 6/128 [00:00<00:00, 3298.71it/s]Calculating Metrics:   5%|▍         | 6/128 [00:00<00:00, 2334.49it/s]Calculating Metrics:  25%|██▌       | 32/128 [00:00<00:00, 1683.15it/s]Calculating Metrics:  25%|██▌       | 32/128 [00:00<00:00, 1608.13it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 1809.81it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 1796.82it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 1793.49it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 1790.07it/s]
+/usr/local/lib/python3.12/dist-packages/great_expectations/data_context/store/_store_backend.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parsed_store_backend_id = store_backend_id_file_parser.parseString(
+Calculating Metrics:   0%|          | 0/128 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/128 [00:00<?, ?it/s]Calculating Metrics:   3%|▎         | 4/128 [00:00<00:00, 5542.52it/s]Calculating Metrics:   3%|▎         | 4/128 [00:00<00:00, 3086.32it/s]Calculating Metrics:   5%|▍         | 6/128 [00:00<00:00, 4122.17it/s]Calculating Metrics:   5%|▍         | 6/128 [00:00<00:00, 3111.89it/s]Calculating Metrics:  25%|██▌       | 32/128 [00:00<00:00, 2300.02it/s]Calculating Metrics:  25%|██▌       | 32/128 [00:00<00:00, 2201.91it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2470.03it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2450.91it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2445.47it/s]Calculating Metrics: 100%|██████████| 128/128 [00:00<00:00, 2439.31it/s]
+  kafka stopped: {"status": "STOP_REQUESTED", "pid": 10508}
+  Day 4 metrics: {"transport_receipts": 219, "unique_events": 217, "candidate_rows": 82, "quarantined_rows": 7, "approved_rows": 75, "total_fare_sar": "1880.60"}
+
+========================================================================
+[ 14.8 min] Day 5 / Lab 07 - Build 8 products, fail a candidate on purpose, recover
+========================================================================
+  checks: {"injected_failure_observed": true, "previous_release_preserved": true, "rebuild_has_new_identity": true, "content_equal": true}
+
+========================================================================
+[ 16.4 min] Day 5 / Lab 08 - BI reconciliation, AI features, NULL future labels, exports
+========================================================================
+  BI summary: [{"zone_key": "Z_DAMMAM", "trip_count": 25, "total_fare_sar": "670.40"}, {"zone_key": "Z_JEDDAH", "trip_count": 25, "total_fare_sar": "625.20"}, {"zone_key": "Z_RIYADH", "trip_count": 25, "total_fare_sar": "585.00"}]
+  AI feature example: {"zone_key": "Z_DAMMAM", "as_of_utc": "2026-06-04T03:05:00Z", "prediction_hour_utc": "2026-06-04T04:00:00Z", "history_window_start_utc": "2026-06-03T03:05:00Z", "completed_trips_24h": 8, "avg_duration_seconds_24h": "1470.00", "history_available": true, "max_source_available_at_utc": "2026-06-04T03:00:00Z"}
+  future label example: {"zone_key": "Z_DAMMAM", "prediction_hour_utc": "2026-06-04T04:00:00Z", "target_trip_count": null, "label_status": "UNOBSERVED", "label_available_at_utc": null}
+  Day 5 metrics: {"table_counts": {"ai.zone_hourly_features": 3, "ai.zone_hourly_labels": 3, "bi.dim_date": 3, "bi.dim_driver": 6, "bi.dim_zone": 3, "bi.fact_trips": 75, "gold.driver_daily": 18, "gold.zone_hourly_demand": 75}, "trip_count": 75, "total_fare_sar": "1880.60", "gps_events": 217, "unobserved_labels": 3}
+
+========================================================================
+[ 16.8 min] Final check - observed results vs expected/day0N.json
+========================================================================
+  OK  day01  bronze_trip_receipts   expected=144  observed=144
+  OK  day01  unique_trips           expected=72  observed=72
+  OK  day01  drivers                expected=6  observed=6
+  OK  day01  gps_events             expected=216  observed=216
+  OK  day02  bronze_trip_receipts   expected=150  observed=150
+  OK  day02  silver_trips           expected=75  observed=75
+  OK  day02  total_fare_sar         expected=1875.60  observed=1875.60
+  OK  day02  dbt_phase_rows         expected=[72, 72, 75, 75]  observed=[72, 72, 75, 75]
+  OK  day03  silver_trips           expected=75  observed=75
+  OK  day03  total_fare_sar         expected=1880.60  observed=1880.60
+  OK  day03  corrected_fare_sar     expected=23.00  observed=23.00
+  OK  day04  transport_receipts     expected=219  observed=219
+  OK  day04  unique_events          expected=217  observed=217
+  OK  day04  candidate_rows         expected=82  observed=82
+  OK  day04  quarantined_rows       expected=7  observed=7
+  OK  day04  approved_rows          expected=75  observed=75
+  OK  day04  total_fare_sar         expected=1880.60  observed=1880.60
+  OK  day05  table_counts           expected={'gold.zone_hourly_demand': 75, 'gold.driver_daily': 18, 'bi.dim_zone': 3, 'bi.dim_driver': 6, 'bi.dim_date': 3, 'bi.fact_trips': 75, 'ai.zone_hourly_features': 3, 'ai.zone_hourly_labels': 3}  observed={'ai.zone_hourly_features': 3, 'ai.zone_hourly_labels': 3, 'bi.dim_date': 3, 'bi.dim_driver': 6, 'bi.dim_zone': 3, 'bi.fact_trips': 75, 'gold.driver_daily': 18, 'gold.zone_hourly_demand': 75}
+  OK  day05  trip_count             expected=75  observed=75
+  OK  day05  total_fare_sar         expected=1880.60  observed=1880.60
+  OK  day05  gps_events             expected=217  observed=217
+  OK  day05  unobserved_labels      expected=3  observed=3
+
+========================================================================
+[ 16.8 min] ALL FIVE DAYS MATCH THE REFERENCE
+========================================================================
+  Summary saved to: /content/masar-fullrun/outputs/full_pipeline_summary.json

@@ -1,0 +1,175 @@
+{
+  "project": "Masar Mini-Lakehouse (SDA-DSC-214)",
+  "scope": "FULL_PIPELINE_LABS_01_TO_08_ONE_PROCESS",
+  "course_commit": "e5d3d6977e9ae159b2df23e6d41625fd1029131f",
+  "workspace": "outputs/fullrun_nangsv4g",
+  "started_at_utc": "2026-12-03T16:13:13.829018+00:00",
+  "finished_at_utc": "2026-12-03T16:27:37.335517+00:00",
+  "elapsed_minutes": 16.8,
+  "all_days_match_expected": true,
+  "days": {
+    "day01": {
+      "passed": true,
+      "metrics": {
+        "bronze_trip_receipts": {
+          "expected": 144,
+          "observed": 144,
+          "match": true
+        },
+        "unique_trips": {
+          "expected": 72,
+          "observed": 72,
+          "match": true
+        },
+        "drivers": {
+          "expected": 6,
+          "observed": 6,
+          "match": true
+        },
+        "gps_events": {
+          "expected": 216,
+          "observed": 216,
+          "match": true
+        }
+      }
+    },
+    "day02": {
+      "passed": true,
+      "metrics": {
+        "bronze_trip_receipts": {
+          "expected": 150,
+          "observed": 150,
+          "match": true
+        },
+        "silver_trips": {
+          "expected": 75,
+          "observed": 75,
+          "match": true
+        },
+        "total_fare_sar": {
+          "expected": "1875.60",
+          "observed": "1875.60",
+          "match": true
+        },
+        "dbt_phase_rows": {
+          "expected": [
+            72,
+            72,
+            75,
+            75
+          ],
+          "observed": [
+            72,
+            72,
+            75,
+            75
+          ],
+          "match": true
+        }
+      }
+    },
+    "day03": {
+      "passed": true,
+      "metrics": {
+        "silver_trips": {
+          "expected": 75,
+          "observed": 75,
+          "match": true
+        },
+        "total_fare_sar": {
+          "expected": "1880.60",
+          "observed": "1880.60",
+          "match": true
+        },
+        "corrected_fare_sar": {
+          "expected": "23.00",
+          "observed": "23.00",
+          "match": true
+        }
+      }
+    },
+    "day04": {
+      "passed": true,
+      "metrics": {
+        "transport_receipts": {
+          "expected": 219,
+          "observed": 219,
+          "match": true
+        },
+        "unique_events": {
+          "expected": 217,
+          "observed": 217,
+          "match": true
+        },
+        "candidate_rows": {
+          "expected": 82,
+          "observed": 82,
+          "match": true
+        },
+        "quarantined_rows": {
+          "expected": 7,
+          "observed": 7,
+          "match": true
+        },
+        "approved_rows": {
+          "expected": 75,
+          "observed": 75,
+          "match": true
+        },
+        "total_fare_sar": {
+          "expected": "1880.60",
+          "observed": "1880.60",
+          "match": true
+        }
+      }
+    },
+    "day05": {
+      "passed": true,
+      "metrics": {
+        "table_counts": {
+          "expected": {
+            "gold.zone_hourly_demand": 75,
+            "gold.driver_daily": 18,
+            "bi.dim_zone": 3,
+            "bi.dim_driver": 6,
+            "bi.dim_date": 3,
+            "bi.fact_trips": 75,
+            "ai.zone_hourly_features": 3,
+            "ai.zone_hourly_labels": 3
+          },
+          "observed": {
+            "ai.zone_hourly_features": 3,
+            "ai.zone_hourly_labels": 3,
+            "bi.dim_date": 3,
+            "bi.dim_driver": 6,
+            "bi.dim_zone": 3,
+            "bi.fact_trips": 75,
+            "gold.driver_daily": 18,
+            "gold.zone_hourly_demand": 75
+          },
+          "match": true
+        },
+        "trip_count": {
+          "expected": 75,
+          "observed": 75,
+          "match": true
+        },
+        "total_fare_sar": {
+          "expected": "1880.60",
+          "observed": "1880.60",
+          "match": true
+        },
+        "gps_events": {
+          "expected": 217,
+          "observed": 217,
+          "match": true
+        },
+        "unobserved_labels": {
+          "expected": 3,
+          "observed": 3,
+          "match": true
+        }
+      }
+    }
+  }
+}

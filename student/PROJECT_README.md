@@ -95,6 +95,8 @@ Never rerun an earlier day over state that a later day has already changed.
 !python modernDataEngineering/masar_full_pipeline.py
 ```
 
+I ran it once in a fresh Colab runtime on 2026-12-03. All 22 metrics from Days 1–5 matched the reference values in 16.8 minutes ([summary](../evidence/full_pipeline/full_pipeline_summary.json), [log](../evidence/full_pipeline/full_run.log)).
+
 ## My observed results
 
 | Stage | My observed result | Evidence path |
